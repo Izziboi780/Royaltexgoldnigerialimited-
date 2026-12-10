@@ -1,0 +1,853 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Customs and Documentation | Royaltex Gold Nigeria Limited</title>
+
+    <meta name="description" content="Explore customs and documentation support from Royaltex Gold Nigeria Limited, helping businesses coordinate import and export documentation and cargo clearance processes.">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --navy: #071a33;
+            --gold: #d4af37;
+            --white: #ffffff;
+            --light: #f5f7fa;
+            --text: #4b5563;
+        }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background: var(--light);
+            color: var(--text);
+            line-height: 1.7;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        /* HEADER */
+
+        header {
+            background: var(--navy);
+            padding: 18px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .logo {
+            color: white;
+            font-size: 22px;
+            font-weight: bold;
+            text-decoration: none;
+        }
+
+        .logo span {
+            color: var(--gold);
+        }
+
+        nav {
+            display: flex;
+            gap: 25px;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-size: 14px;
+            transition: 0.3s;
+        }
+
+        nav a:hover,
+        nav a.active {
+            color: var(--gold);
+        }
+
+        .menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            color: white;
+            font-size: 28px;
+            cursor: pointer;
+        }
+
+        /* HERO */
+
+        .hero {
+            background:
+                linear-gradient(rgba(7, 26, 51, 0.86),
+                rgba(7, 26, 51, 0.86)),
+                url("https://images.unsplash.com/photo-1578575437130-527eed3abbec?auto=format&fit=crop&w=1600&q=80");
+
+            background-size: cover;
+            background-position: center;
+            padding: 110px 7%;
+            color: white;
+            text-align: center;
+        }
+
+        .hero-label {
+            color: var(--gold);
+            font-size: 13px;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            font-weight: bold;
+        }
+
+        .hero h1 {
+            font-size: 46px;
+            margin: 18px 0;
+        }
+
+        .hero p {
+            max-width: 750px;
+            margin: auto;
+            font-size: 18px;
+            color: #e2e8f0;
+        }
+
+        /* GENERAL SECTION */
+
+        .section {
+            padding: 75px 7%;
+        }
+
+        .section-title {
+            color: var(--navy);
+            font-size: 32px;
+            margin-bottom: 20px;
+        }
+
+        .gold-line {
+            height: 4px;
+            width: 65px;
+            background: var(--gold);
+            margin-bottom: 25px;
+        }
+
+        .intro {
+            background: white;
+        }
+
+        .intro-content {
+            max-width: 950px;
+            margin: auto;
+        }
+
+        .intro-content p {
+            margin-bottom: 18px;
+            font-size: 16px;
+        }
+
+        /* SUPPORT SERVICES */
+
+        .support {
+            background: var(--light);
+        }
+
+        .support-heading {
+            text-align: center;
+            max-width: 750px;
+            margin: 0 auto 45px;
+        }
+
+        .support-heading h2 {
+            color: var(--navy);
+            font-size: 32px;
+        }
+
+        .support-heading p {
+            margin-top: 12px;
+        }
+
+        .support-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+        }
+
+        .support-card {
+            background: white;
+            padding: 30px;
+            border-radius: 9px;
+            border: 1px solid #e5e7eb;
+            transition: 0.3s;
+        }
+
+        .support-card:hover {
+            transform: translateY(-6px);
+            border-color: var(--gold);
+            box-shadow: 0 10px 25px rgba(7, 26, 51, 0.08);
+        }
+
+        .support-number {
+            color: var(--gold);
+            font-weight: bold;
+            font-size: 14px;
+            letter-spacing: 2px;
+        }
+
+        .support-card h3 {
+            color: var(--navy);
+            margin: 12px 0;
+            font-size: 20px;
+        }
+
+        .support-card p {
+            font-size: 15px;
+        }
+
+        /* WHY CHOOSE US */
+
+        .why {
+            background: var(--navy);
+            color: white;
+        }
+
+        .why-content {
+            max-width: 1000px;
+            margin: auto;
+        }
+
+        .why h2 {
+            font-size: 32px;
+            margin-bottom: 20px;
+        }
+
+        .why .gold-line {
+            margin-bottom: 25px;
+        }
+
+        .why p {
+            color: #dbe4ef;
+            margin-bottom: 20px;
+        }
+
+        .why-list {
+            list-style: none;
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            margin-top: 30px;
+        }
+
+        .why-list li {
+            padding: 15px;
+            background: rgba(255,255,255,0.07);
+            border-left: 3px solid var(--gold);
+        }
+
+        .why-list li::before {
+            content: "✓";
+            color: var(--gold);
+            font-weight: bold;
+            margin-right: 12px;
+        }
+
+        /* PROCESS */
+
+        .process {
+            background: white;
+        }
+
+        .process-heading {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .process-heading h2 {
+            color: var(--navy);
+            font-size: 32px;
+        }
+
+        .process-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+        }
+
+        .process-card {
+            text-align: center;
+            padding: 25px 15px;
+            background: var(--light);
+            border-radius: 8px;
+        }
+
+        .process-card span {
+            display: inline-flex;
+            width: 45px;
+            height: 45px;
+            background: var(--gold);
+            color: var(--navy);
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            font-weight: bold;
+            font-size: 18px;
+            margin-bottom: 15px;
+        }
+
+        .process-card h3 {
+            color: var(--navy);
+            margin-bottom: 10px;
+            font-size: 18px;
+        }
+
+        .process-card p {
+            font-size: 14px;
+        }
+
+        /* CTA */
+
+        .cta {
+            background: var(--navy);
+            color: white;
+            text-align: center;
+            padding: 75px 7%;
+        }
+
+        .cta h2 {
+            font-size: 32px;
+            margin-bottom: 15px;
+        }
+
+        .cta p {
+            max-width: 700px;
+            margin: 0 auto 30px;
+            color: #dbe4ef;
+        }
+
+        .cta-btn {
+            display: inline-block;
+            background: var(--gold);
+            color: var(--navy);
+            text-decoration: none;
+            padding: 14px 30px;
+            border-radius: 5px;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .cta-btn:hover {
+            background: white;
+        }
+
+        /* FOOTER */
+
+        footer {
+            background: #041020;
+            color: #cbd5e1;
+            padding: 40px 7%;
+            text-align: center;
+        }
+
+        footer h3 {
+            color: white;
+            margin-bottom: 10px;
+        }
+
+        footer span {
+            color: var(--gold);
+        }
+
+        footer p {
+            font-size: 14px;
+            margin: 8px 0;
+        }
+
+        .footer-links {
+            margin: 20px 0;
+        }
+
+        .footer-links a {
+            color: #cbd5e1;
+            text-decoration: none;
+            margin: 0 10px;
+            font-size: 14px;
+        }
+
+        .footer-links a:hover {
+            color: var(--gold);
+        }
+
+        /* WHATSAPP */
+
+        .whatsapp {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: #25d366;
+            color: white;
+            padding: 13px 18px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: bold;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+            z-index: 999;
+        }
+
+        /* MOBILE */
+
+        @media (max-width: 900px) {
+            .support-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .process-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 650px) {
+            header {
+                padding: 15px 5%;
+            }
+
+            .logo {
+                font-size: 18px;
+            }
+
+            .menu-btn {
+                display: block;
+            }
+
+            nav {
+                display: none;
+                flex-direction: column;
+                position: absolute;
+                top: 70px;
+                left: 0;
+                width: 100%;
+                background: var(--navy);
+                padding: 25px 5%;
+                gap: 20px;
+            }
+
+            nav.show {
+                display: flex;
+            }
+
+            .hero {
+                padding: 75px 5%;
+            }
+
+            .hero h1 {
+                font-size: 32px;
+            }
+
+            .hero p {
+                font-size: 16px;
+            }
+
+            .section {
+                padding: 55px 5%;
+            }
+
+            .section-title,
+            .support-heading h2,
+            .why h2,
+            .process-heading h2,
+            .cta h2 {
+                font-size: 27px;
+            }
+
+            .support-grid,
+            .process-grid,
+            .why-list {
+                grid-template-columns: 1fr;
+            }
+
+            .support-card {
+                padding: 25px;
+            }
+
+            .cta {
+                padding: 55px 5%;
+            }
+
+            .footer-links a {
+                display: inline-block;
+                margin: 8px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- HEADER -->
+
+    <header>
+
+        <a href="index.html" class="logo">
+            ROYALTEX <span>GOLD</span>
+        </a>
+
+        <button class="menu-btn" id="menuBtn" aria-label="Toggle navigation">
+            ☰
+        </button>
+
+        <nav id="navMenu">
+            <a href="index.html">Home</a>
+            <a href="about.html">About Us</a>
+            <a href="services.html" class="active">Services</a>
+            <a href="shipping.html">Shipping Solutions</a>
+            <a href="contact.html">Contact</a>
+        </nav>
+
+    </header>
+
+    <!-- HERO SECTION -->
+
+    <section class="hero">
+
+        <p class="hero-label">Our Services</p>
+
+        <h1>Customs and Documentation</h1>
+
+        <p>
+            Simplifying customs processes and supporting seamless trade
+            through organized documentation and dependable logistics
+            coordination.
+        </p>
+
+    </section>
+
+    <!-- INTRODUCTION -->
+
+    <section class="section intro">
+
+        <div class="intro-content">
+
+            <h2 class="section-title">
+                Simplifying Customs. Supporting Global Trade.
+            </h2>
+
+            <div class="gold-line"></div>
+
+            <p>
+                Royaltex Gold Nigeria Limited provides customs documentation
+                handling and customs support designed to simplify
+                international trade and cargo clearance processes.
+            </p>
+
+            <p>
+                We assist businesses with the coordination of essential
+                shipping documents and customs-related procedures, helping
+                reduce clearance challenges, minimize delays, and support
+                the smooth movement of goods across borders.
+            </p>
+
+            <p>
+                Our approach focuses on accuracy, compliance support, and
+                dependable execution, giving businesses greater confidence
+                throughout their logistics operations.
+            </p>
+
+        </div>
+
+    </section>
+
+    <!-- OUR SUPPORT -->
+
+    <section class="section support">
+
+        <div class="support-heading">
+
+            <h2>Our Customs and Documentation Support</h2>
+
+            <div class="gold-line" style="margin: 20px auto;"></div>
+
+            <p>
+                We support businesses with essential documentation
+                coordination and customs-related logistics processes.
+            </p>
+
+        </div>
+
+        <div class="support-grid">
+
+            <div class="support-card">
+                <div class="support-number">01</div>
+
+                <h3>Shipping Documentation</h3>
+
+                <p>
+                    Coordination of essential shipping documents to
+                    support organized cargo movement and shipment
+                    processing.
+                </p>
+            </div>
+
+            <div class="support-card">
+                <div class="support-number">02</div>
+
+                <h3>Import Documentation</h3>
+
+                <p>
+                    Documentation support for businesses importing goods,
+                    helping organize the paperwork required throughout
+                    the process.
+                </p>
+            </div>
+
+            <div class="support-card">
+                <div class="support-number">03</div>
+
+                <h3>Export Documentation</h3>
+
+                <p>
+                    Support with export-related paperwork and shipment
+                    documentation coordination for international trade.
+                </p>
+            </div>
+
+            <div class="support-card">
+                <div class="support-number">04</div>
+
+                <h3>Customs Clearance Coordination</h3>
+
+                <p>
+                    Coordination support for customs clearance processes
+                    to help businesses manage their cargo movement.
+                </p>
+            </div>
+
+            <div class="support-card">
+                <div class="support-number">05</div>
+
+                <h3>Cargo Documentation Review</h3>
+
+                <p>
+                    Assistance with reviewing shipment documentation
+                    for completeness and better organization.
+                </p>
+            </div>
+
+            <div class="support-card">
+                <div class="support-number">06</div>
+
+                <h3>Compliance Support</h3>
+
+                <p>
+                    Support in coordinating documentation with applicable
+                    import and export requirements.
+                </p>
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- WHY CHOOSE US -->
+
+    <section class="section why">
+
+        <div class="why-content">
+
+            <h2>Why Work With Royaltex Gold?</h2>
+
+            <div class="gold-line"></div>
+
+            <p>
+                International trade involves multiple documents,
+                procedures, and logistics stages. Having a dependable
+                logistics partner can make the process easier to manage.
+            </p>
+
+            <p>
+                Royaltex Gold Nigeria Limited focuses on professional
+                coordination, organized processes, and communication
+                that helps businesses manage their logistics requirements.
+            </p>
+
+            <ul class="why-list">
+
+                <li>Organized documentation coordination</li>
+
+                <li>Professional logistics support</li>
+
+                <li>Focus on accurate information</li>
+
+                <li>Clear communication</li>
+
+                <li>Support for import and export operations</li>
+
+                <li>Business-focused logistics solutions</li>
+
+            </ul>
+
+        </div>
+
+    </section>
+
+    <!-- PROCESS -->
+
+    <section class="section process">
+
+        <div class="process-heading">
+
+            <h2>How We Support Your Shipment</h2>
+
+            <div class="gold-line" style="margin: 20px auto;"></div>
+
+            <p>
+                A coordinated approach to customs and documentation support.
+            </p>
+
+        </div>
+
+        <div class="process-grid">
+
+            <div class="process-card">
+
+                <span>1</span>
+
+                <h3>Understand</h3>
+
+                <p>
+                    We discuss your shipment and documentation requirements.
+                </p>
+
+            </div>
+
+            <div class="process-card">
+
+                <span>2</span>
+
+                <h3>Coordinate</h3>
+
+                <p>
+                    We help organize the relevant shipping documentation.
+                </p>
+
+            </div>
+
+            <div class="process-card">
+
+                <span>3</span>
+
+                <h3>Support</h3>
+
+                <p>
+                    We coordinate the necessary customs-related processes.
+                </p>
+
+            </div>
+
+            <div class="process-card">
+
+                <span>4</span>
+
+                <h3>Follow Up</h3>
+
+                <p>
+                    We maintain communication on the shipment's progress.
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- CALL TO ACTION -->
+
+    <section class="cta">
+
+        <h2>Need Customs and Documentation Support?</h2>
+
+        <p>
+            Let Royaltex Gold Nigeria Limited help you coordinate your
+            import, export, and cargo documentation requirements.
+            Get in touch with our team to discuss your shipment.
+        </p>
+
+        <a href="contact.html" class="cta-btn">
+            Contact Our Team
+        </a>
+
+    </section>
+
+    <!-- FOOTER -->
+
+    <footer>
+
+        <h3>ROYALTEX <span>GOLD</span> NIGERIA LIMITED</h3>
+
+        <p>Connecting Businesses. Delivering Beyond Borders.</p>
+
+        <div class="footer-links">
+
+            <a href="index.html">Home</a>
+
+            <a href="about.html">About Us</a>
+
+            <a href="services.html">Services</a>
+
+            <a href="contact.html">Contact</a>
+
+        </div>
+
+        <p>
+            &copy; 2026 Royaltex Gold Nigeria Limited.
+            All Rights Reserved.
+        </p>
+
+    </footer>
+
+    <!-- WHATSAPP BUTTON -->
+
+    <a href="https://wa.me/2348051497361"
+       class="whatsapp"
+       target="_blank"
+       rel="noopener noreferrer">
+
+        WhatsApp Us
+
+    </a>
+
+    <!-- JAVASCRIPT -->
+
+    <script>
+
+        const menuBtn = document.getElementById("menuBtn");
+
+        const navMenu = document.getElementById("navMenu");
+
+        menuBtn.addEventListener("click", function () {
+
+            navMenu.classList.toggle("show");
+
+        });
+
+        const navLinks = document.querySelectorAll("#navMenu a");
+
+        navLinks.forEach(function (link) {
+
+            link.addEventListener("click", function () {
+
+                navMenu.classList.remove("show");
+
+            });
+
+        });
+
+    </script>
+
+</body>
+</html>

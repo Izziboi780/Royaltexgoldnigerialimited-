@@ -1,0 +1,758 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Our Services | Royaltex Gold Nigeria Limited</title>
+
+    <meta name="description" content="Explore Royaltex Gold Nigeria Limited's logistics services including customs documentation, warehousing, freight forwarding, door-to-door logistics, cross-border distribution, and project cargo.">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --navy: #071a33;
+            --gold: #d4af37;
+            --white: #ffffff;
+            --light: #f5f7fa;
+            --text: #4b5563;
+        }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background: var(--light);
+            color: var(--text);
+            line-height: 1.7;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        /* HEADER */
+
+        header {
+            background: var(--navy);
+            padding: 18px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .logo {
+            color: var(--white);
+            font-size: 22px;
+            font-weight: bold;
+            text-decoration: none;
+        }
+
+        .logo span {
+            color: var(--gold);
+        }
+
+        nav {
+            display: flex;
+            gap: 25px;
+        }
+
+        nav a {
+            color: var(--white);
+            text-decoration: none;
+            font-size: 14px;
+            transition: 0.3s;
+        }
+
+        nav a:hover,
+        nav a.active {
+            color: var(--gold);
+        }
+
+        .menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            color: white;
+            font-size: 28px;
+            cursor: pointer;
+        }
+
+        /* HERO SECTION */
+
+        .hero {
+            background:
+                linear-gradient(rgba(7, 26, 51, 0.88),
+                rgba(7, 26, 51, 0.88)),
+                url("https://images.unsplash.com/photo-1494412519320-aa613dfb7738?auto=format&fit=crop&w=1600&q=80");
+
+            background-size: cover;
+            background-position: center;
+            padding: 100px 7%;
+            text-align: center;
+            color: white;
+        }
+
+        .hero .small-title {
+            color: var(--gold);
+            text-transform: uppercase;
+            letter-spacing: 4px;
+            font-size: 13px;
+            font-weight: bold;
+        }
+
+        .hero h1 {
+            font-size: 48px;
+            margin: 15px 0;
+        }
+
+        .hero p {
+            max-width: 750px;
+            margin: auto;
+            font-size: 18px;
+            color: #e2e8f0;
+        }
+
+        /* INTRODUCTION */
+
+        .intro {
+            padding: 70px 7%;
+            text-align: center;
+            background: white;
+        }
+
+        .intro h2 {
+            color: var(--navy);
+            font-size: 32px;
+            margin-bottom: 20px;
+        }
+
+        .intro p {
+            max-width: 850px;
+            margin: auto;
+            font-size: 16px;
+        }
+
+        .gold-line {
+            width: 70px;
+            height: 4px;
+            background: var(--gold);
+            margin: 20px auto;
+        }
+
+        /* SERVICES */
+
+        .services {
+            padding: 80px 7%;
+        }
+
+        .section-heading {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .section-heading h2 {
+            color: var(--navy);
+            font-size: 34px;
+        }
+
+        .section-heading p {
+            max-width: 700px;
+            margin: 15px auto 0;
+        }
+
+        .service-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+        }
+
+        .service-card {
+            background: white;
+            padding: 35px 28px;
+            border-radius: 10px;
+            border: 1px solid #e5e7eb;
+            transition: 0.3s;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .service-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 30px rgba(7, 26, 51, 0.10);
+            border-color: var(--gold);
+        }
+
+        .service-number {
+            color: var(--gold);
+            font-size: 14px;
+            font-weight: bold;
+            letter-spacing: 2px;
+            margin-bottom: 15px;
+        }
+
+        .service-card h3 {
+            color: var(--navy);
+            font-size: 22px;
+            margin-bottom: 15px;
+        }
+
+        .service-card p {
+            font-size: 15px;
+            margin-bottom: 20px;
+        }
+
+        .best-for {
+            background: #f8fafc;
+            border-left: 3px solid var(--gold);
+            padding: 15px;
+            margin-bottom: 20px;
+        }
+
+        .best-for h4 {
+            color: var(--navy);
+            font-size: 12px;
+            letter-spacing: 2px;
+            margin-bottom: 8px;
+        }
+
+        .best-for p {
+            margin: 0;
+            font-size: 14px;
+        }
+
+        .service-list {
+            list-style: none;
+            margin-bottom: 25px;
+        }
+
+        .service-list li {
+            margin-bottom: 8px;
+            font-size: 14px;
+        }
+
+        .service-list li::before {
+            content: "●";
+            color: var(--gold);
+            margin-right: 10px;
+        }
+
+        .read-more {
+            color: var(--navy);
+            text-decoration: none;
+            font-weight: bold;
+            margin-top: auto;
+            display: inline-block;
+        }
+
+        .read-more:hover {
+            color: #b89625;
+        }
+
+        /* CTA */
+
+        .cta {
+            background: var(--navy);
+            padding: 75px 7%;
+            text-align: center;
+            color: white;
+        }
+
+        .cta h2 {
+            font-size: 32px;
+            margin-bottom: 15px;
+        }
+
+        .cta p {
+            max-width: 700px;
+            margin: 0 auto 30px;
+            color: #e2e8f0;
+        }
+
+        .cta-btn {
+            display: inline-block;
+            background: var(--gold);
+            color: var(--navy);
+            padding: 15px 32px;
+            text-decoration: none;
+            font-weight: bold;
+            border-radius: 5px;
+            transition: 0.3s;
+        }
+
+        .cta-btn:hover {
+            background: white;
+        }
+
+        /* FOOTER */
+
+        footer {
+            background: #041020;
+            color: #cbd5e1;
+            padding: 40px 7%;
+            text-align: center;
+        }
+
+        footer h3 {
+            color: white;
+            margin-bottom: 10px;
+        }
+
+        footer span {
+            color: var(--gold);
+        }
+
+        footer p {
+            font-size: 14px;
+            margin: 8px 0;
+        }
+
+        .footer-links {
+            margin: 20px 0;
+        }
+
+        .footer-links a {
+            color: #cbd5e1;
+            text-decoration: none;
+            margin: 0 10px;
+            font-size: 14px;
+        }
+
+        .footer-links a:hover {
+            color: var(--gold);
+        }
+
+        /* WHATSAPP BUTTON */
+
+        .whatsapp {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: #25d366;
+            color: white;
+            padding: 13px 18px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: bold;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+            z-index: 999;
+        }
+
+        /* MOBILE RESPONSIVENESS */
+
+        @media (max-width: 900px) {
+            .service-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .hero h1 {
+                font-size: 38px;
+            }
+        }
+
+        @media (max-width: 650px) {
+            header {
+                padding: 15px 5%;
+            }
+
+            .logo {
+                font-size: 18px;
+            }
+
+            .menu-btn {
+                display: block;
+            }
+
+            nav {
+                display: none;
+                flex-direction: column;
+                position: absolute;
+                top: 70px;
+                left: 0;
+                width: 100%;
+                background: var(--navy);
+                padding: 25px 5%;
+                gap: 20px;
+            }
+
+            nav.show {
+                display: flex;
+            }
+
+            .hero {
+                padding: 75px 5%;
+            }
+
+            .hero h1 {
+                font-size: 32px;
+            }
+
+            .hero p {
+                font-size: 16px;
+            }
+
+            .intro,
+            .services {
+                padding: 55px 5%;
+            }
+
+            .intro h2,
+            .section-heading h2,
+            .cta h2 {
+                font-size: 27px;
+            }
+
+            .service-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .service-card {
+                padding: 28px 22px;
+            }
+
+            .cta {
+                padding: 55px 5%;
+            }
+
+            .footer-links a {
+                display: inline-block;
+                margin: 8px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- HEADER -->
+
+    <header>
+        <a href="index.html" class="logo">
+            ROYALTEX <span>GOLD</span>
+        </a>
+
+        <button class="menu-btn" id="menuBtn" aria-label="Toggle navigation">
+            ☰
+        </button>
+
+        <nav id="navMenu">
+            <a href="index.html">Home</a>
+            <a href="about.html">About Us</a>
+            <a href="services.html" class="active">Services</a>
+            <a href="shipping.html">Shipping Solutions</a>
+            <a href="contact.html">Contact</a>
+        </nav>
+    </header>
+
+    <!-- HERO SECTION -->
+
+    <section class="hero">
+        <p class="small-title">Our Services</p>
+
+        <h1>Logistics Solutions<br>Built Around Your Business</h1>
+
+        <p>
+            Connecting businesses through dependable logistics coordination,
+            cargo movement, distribution, and professional support.
+        </p>
+    </section>
+
+    <!-- INTRODUCTION -->
+
+    <section class="intro">
+        <h2>Comprehensive Logistics Support</h2>
+
+        <div class="gold-line"></div>
+
+        <p>
+            At Royaltex Gold Nigeria Limited, we understand that every business
+            has unique logistics requirements. Our services are designed to
+            support the movement, storage, coordination, and distribution of
+            goods through practical and dependable logistics solutions.
+            We focus on efficient processes, clear communication, and
+            professional service delivery.
+        </p>
+    </section>
+
+    <!-- SERVICES SECTION -->
+
+    <section class="services">
+
+        <div class="section-heading">
+            <h2>Explore Our Services</h2>
+
+            <div class="gold-line"></div>
+
+            <p>
+                Discover our range of logistics services designed to support
+                businesses across different stages of cargo movement.
+            </p>
+        </div>
+
+        <div class="service-grid">
+
+            <!-- SERVICE 1 -->
+
+            <div class="service-card">
+                <div class="service-number">SERVICE 01</div>
+
+                <h3>Customs and Documentation</h3>
+
+                <p>
+                    Documentation handling and customs support that help
+                    reduce clearance challenges and support delivery timelines.
+                    We coordinate essential shipping documents and
+                    customs-related processes.
+                </p>
+
+                <div class="best-for">
+                    <h4>BEST FOR</h4>
+                    <p>
+                        Businesses involved in import and export operations
+                        that require documentation support.
+                    </p>
+                </div>
+
+                <ul class="service-list">
+                    <li>Shipping documentation coordination</li>
+                    <li>Import and export documentation support</li>
+                    <li>Customs clearance coordination</li>
+                </ul>
+
+                <a href="customs.html" class="read-more">
+                    Read More →
+                </a>
+            </div>
+
+            <!-- SERVICE 2 -->
+
+            <div class="service-card">
+                <div class="service-number">SERVICE 02</div>
+
+                <h3>Warehousing and Inventory Management</h3>
+
+                <p>
+                    Secure warehousing, inventory control, and dispatch
+                    planning designed to improve stock visibility and
+                    operational flow.
+                </p>
+
+                <div class="best-for">
+                    <h4>BEST FOR</h4>
+                    <p>
+                        Businesses seeking better stock visibility
+                        and dispatch readiness.
+                    </p>
+                </div>
+
+                <ul class="service-list">
+                    <li>Inventory control support</li>
+                    <li>Warehouse coordination</li>
+                    <li>Faster dispatch planning</li>
+                </ul>
+
+                <a href="warehousing.html" class="read-more">
+                    Read More →
+                </a>
+            </div>
+
+            <!-- SERVICE 3 -->
+
+            <div class="service-card">
+                <div class="service-number">SERVICE 03</div>
+
+                <h3>Freight and Cargo Forwarding</h3>
+
+                <p>
+                    Integrated freight management for imports, exports,
+                    project cargo, and time-sensitive commercial shipments.
+                </p>
+
+                <div class="best-for">
+                    <h4>BEST FOR</h4>
+                    <p>
+                        Importers, exporters, and project-led cargo
+                        schedules.
+                    </p>
+                </div>
+
+                <ul class="service-list">
+                    <li>Routing clarity</li>
+                    <li>Compliance support</li>
+                    <li>Transit planning coordination</li>
+                </ul>
+
+                <a href="freight.html" class="read-more">
+                    Read More →
+                </a>
+            </div>
+
+            <!-- SERVICE 4 -->
+
+            <div class="service-card">
+                <div class="service-number">SERVICE 04</div>
+
+                <h3>Door-to-Door Logistics</h3>
+
+                <p>
+                    End-to-end cargo coordination from pickup to final
+                    delivery with one accountable logistics partner.
+                </p>
+
+                <div class="best-for">
+                    <h4>BEST FOR</h4>
+                    <p>
+                        Multi-stage cargo movement requiring coordinated
+                        pickup and delivery.
+                    </p>
+                </div>
+
+                <ul class="service-list">
+                    <li>Single partner coordination</li>
+                    <li>Pickup-to-delivery visibility</li>
+                    <li>Reduced handoff delays</li>
+                </ul>
+
+                <a href="door-to-door.html" class="read-more">
+                    Read More →
+                </a>
+            </div>
+
+            <!-- SERVICE 5 -->
+
+            <div class="service-card">
+                <div class="service-number">SERVICE 05</div>
+
+                <h3>Regional &amp; Cross-border Distribution</h3>
+
+                <p>
+                    Reliable regional movement for businesses distributing
+                    goods across Nigeria and neighboring markets.
+                </p>
+
+                <div class="best-for">
+                    <h4>BEST FOR</h4>
+                    <p>
+                        Businesses requiring regional and cross-border
+                        goods distribution.
+                    </p>
+                </div>
+
+                <ul class="service-list">
+                    <li>Regional cargo coordination</li>
+                    <li>Cross-border shipment planning</li>
+                    <li>Distribution scheduling support</li>
+                </ul>
+
+                <a href="distribution.html" class="read-more">
+                    Read More →
+                </a>
+            </div>
+
+            <!-- SERVICE 6 -->
+
+            <div class="service-card">
+                <div class="service-number">SERVICE 06</div>
+
+                <h3>Project Cargoes</h3>
+
+                <p>
+                    Specialized planning and delivery support for oversized,
+                    strategic, and project-critical cargo movement.
+                </p>
+
+                <div class="best-for">
+                    <h4>BEST FOR</h4>
+                    <p>
+                        Businesses handling specialized or large-scale
+                        cargo movement.
+                    </p>
+                </div>
+
+                <ul class="service-list">
+                    <li>Project cargo coordination</li>
+                    <li>Oversized cargo movement planning</li>
+                    <li>Route and delivery planning</li>
+                </ul>
+
+                <a href="project-cargo.html" class="read-more">
+                    Read More →
+                </a>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- CALL TO ACTION -->
+
+    <section class="cta">
+        <h2>Need a Logistics Solution?</h2>
+
+        <p>
+            Let Royaltex Gold Nigeria Limited help you coordinate your
+            logistics requirements. Contact us to discuss your shipment,
+            cargo movement, or distribution needs.
+        </p>
+
+        <a href="contact.html" class="cta-btn">
+            Request a Logistics Consultation
+        </a>
+    </section>
+
+    <!-- FOOTER -->
+
+    <footer>
+        <h3>ROYALTEX <span>GOLD</span> NIGERIA LIMITED</h3>
+
+        <p>Connecting Businesses. Delivering Beyond Borders.</p>
+
+        <div class="footer-links">
+            <a href="index.html">Home</a>
+            <a href="about.html">About Us</a>
+            <a href="services.html">Services</a>
+            <a href="contact.html">Contact</a>
+        </div>
+
+        <p>
+            &copy; 2026 Royaltex Gold Nigeria Limited.
+            All Rights Reserved.
+        </p>
+    </footer>
+
+    <!-- WHATSAPP BUTTON -->
+
+    <a href="https://wa.me/2348051497361"
+       class="whatsapp"
+       target="_blank"
+       rel="noopener noreferrer">
+        WhatsApp Us
+    </a>
+
+    <!-- JAVASCRIPT -->
+
+    <script>
+        const menuBtn = document.getElementById("menuBtn");
+        const navMenu = document.getElementById("navMenu");
+
+        menuBtn.addEventListener("click", function () {
+            navMenu.classList.toggle("show");
+        });
+
+        const navLinks = document.querySelectorAll("#navMenu a");
+
+        navLinks.forEach(function (link) {
+            link.addEventListener("click", function () {
+                navMenu.classList.remove("show");
+            });
+        });
+    </script>
+
+</body>
+</html>

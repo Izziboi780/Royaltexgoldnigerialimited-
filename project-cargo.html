@@ -1,0 +1,687 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Project Cargoes | Royaltex Gold Nigeria Limited</title>
+
+    <meta name="description" content="Royaltex Gold Nigeria Limited provides project cargo planning, transportation coordination, documentation support, and delivery coordination for specialised cargo.">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f5f7fa;
+            color: #222;
+            line-height: 1.6;
+        }
+
+        header {
+            background: #071a35;
+            color: white;
+            padding: 18px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .logo {
+            font-size: 22px;
+            font-weight: bold;
+            color: #d4a747;
+        }
+
+        .logo span {
+            display: block;
+            color: white;
+            font-size: 11px;
+            letter-spacing: 2px;
+        }
+
+        nav {
+            display: flex;
+            gap: 20px;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-size: 14px;
+            transition: 0.3s;
+        }
+
+        nav a:hover {
+            color: #d4a747;
+        }
+
+        .menu-btn {
+            display: none;
+            background: #d4a747;
+            color: #071a35;
+            border: none;
+            padding: 8px 12px;
+            font-size: 20px;
+            cursor: pointer;
+        }
+
+        .hero {
+            min-height: 480px;
+            background:
+                linear-gradient(rgba(7, 26, 53, 0.82), rgba(7, 26, 53, 0.82)),
+                url("https://images.unsplash.com/photo-1494412519320-aa613dfb7738?auto=format&fit=crop&w=1600&q=80");
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: center;
+            padding: 70px 7%;
+            color: white;
+        }
+
+        .hero-content {
+            max-width: 750px;
+        }
+
+        .hero h1 {
+            font-size: 48px;
+            color: #d4a747;
+            margin-bottom: 20px;
+        }
+
+        .hero p {
+            font-size: 18px;
+            margin-bottom: 30px;
+        }
+
+        .btn {
+            display: inline-block;
+            background: #d4a747;
+            color: #071a35;
+            padding: 13px 25px;
+            text-decoration: none;
+            font-weight: bold;
+            border-radius: 4px;
+            transition: 0.3s;
+        }
+
+        .btn:hover {
+            background: white;
+        }
+
+        section {
+            padding: 70px 7%;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .section-title h2 {
+            color: #071a35;
+            font-size: 32px;
+            margin-bottom: 10px;
+        }
+
+        .section-title p {
+            color: #666;
+            max-width: 700px;
+            margin: auto;
+        }
+
+        .intro {
+            background: white;
+        }
+
+        .intro-content {
+            max-width: 950px;
+            margin: auto;
+            text-align: center;
+        }
+
+        .intro-content p {
+            font-size: 17px;
+            margin-bottom: 15px;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+        }
+
+        .service-card {
+            background: white;
+            padding: 30px;
+            border-radius: 8px;
+            border-bottom: 4px solid #d4a747;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.06);
+            transition: 0.3s;
+        }
+
+        .service-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .service-card .icon {
+            font-size: 35px;
+            margin-bottom: 15px;
+        }
+
+        .service-card h3 {
+            color: #071a35;
+            margin-bottom: 12px;
+        }
+
+        .service-card p {
+            color: #666;
+        }
+
+        .process {
+            background: #071a35;
+            color: white;
+        }
+
+        .process .section-title h2 {
+            color: #d4a747;
+        }
+
+        .process .section-title p {
+            color: #ddd;
+        }
+
+        .process-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+        }
+
+        .process-card {
+            text-align: center;
+            padding: 25px;
+            border: 1px solid rgba(212, 167, 71, 0.4);
+            border-radius: 8px;
+        }
+
+        .process-card .number {
+            width: 50px;
+            height: 50px;
+            margin: 0 auto 15px;
+            background: #d4a747;
+            color: #071a35;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 22px;
+            font-weight: bold;
+        }
+
+        .process-card h3 {
+            margin-bottom: 10px;
+            color: #d4a747;
+        }
+
+        .process-card p {
+            color: #ddd;
+            font-size: 14px;
+        }
+
+        .why-us {
+            background: white;
+        }
+
+        .why-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 25px;
+            max-width: 950px;
+            margin: auto;
+        }
+
+        .why-item {
+            padding: 20px;
+            background: #f5f7fa;
+            border-left: 4px solid #d4a747;
+        }
+
+        .why-item h3 {
+            color: #071a35;
+            margin-bottom: 8px;
+        }
+
+        .why-item p {
+            color: #666;
+        }
+
+        .cta {
+            background: #d4a747;
+            text-align: center;
+        }
+
+        .cta h2 {
+            color: #071a35;
+            font-size: 32px;
+            margin-bottom: 15px;
+        }
+
+        .cta p {
+            color: #071a35;
+            margin-bottom: 25px;
+        }
+
+        .cta .btn {
+            background: #071a35;
+            color: white;
+        }
+
+        .cta .btn:hover {
+            background: white;
+            color: #071a35;
+        }
+
+        footer {
+            background: #071a35;
+            color: white;
+            padding: 40px 7%;
+            text-align: center;
+        }
+
+        footer h3 {
+            color: #d4a747;
+            margin-bottom: 10px;
+        }
+
+        footer p {
+            margin-bottom: 10px;
+            color: #ddd;
+        }
+
+        footer a {
+            color: #d4a747;
+            text-decoration: none;
+        }
+
+        .footer-links {
+            margin: 20px 0;
+        }
+
+        .footer-links a {
+            margin: 0 10px;
+        }
+
+        .whatsapp {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: #25D366;
+            color: white;
+            padding: 14px 18px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: bold;
+            z-index: 999;
+        }
+
+        @media (max-width: 900px) {
+            .services-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .process-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            nav {
+                gap: 12px;
+            }
+        }
+
+        @media (max-width: 700px) {
+            header {
+                flex-wrap: wrap;
+            }
+
+            .menu-btn {
+                display: block;
+            }
+
+            nav {
+                display: none;
+                flex-direction: column;
+                width: 100%;
+                padding-top: 20px;
+            }
+
+            nav.show {
+                display: flex;
+            }
+
+            nav a {
+                padding: 8px 0;
+            }
+
+            .hero {
+                min-height: 400px;
+            }
+
+            .hero h1 {
+                font-size: 34px;
+            }
+
+            .hero p {
+                font-size: 16px;
+            }
+
+            .services-grid,
+            .process-grid,
+            .why-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .section-title h2,
+            .cta h2 {
+                font-size: 26px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- HEADER -->
+    <header>
+        <div class="logo">
+            ROYALTEX GOLD
+            <span>NIGERIA LIMITED</span>
+        </div>
+
+        <button class="menu-btn" onclick="toggleMenu()">☰</button>
+
+        <nav id="navMenu">
+            <a href="index.html">Home</a>
+            <a href="about.html">About Us</a>
+            <a href="services.html">Services</a>
+            <a href="shipping.html">Shipping</a>
+            <a href="contact.html">Contact</a>
+        </nav>
+    </header>
+
+    <!-- HERO SECTION -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Project Cargoes</h1>
+
+            <p>
+                Specialised Cargo. Careful Coordination. Reliable Planning.
+                We support the planning and coordination of specialised
+                cargo movements with attention to handling requirements,
+                transportation arrangements, and delivery needs.
+            </p>
+
+            <a href="contact.html" class="btn">Discuss Your Cargo</a>
+        </div>
+    </section>
+
+    <!-- INTRODUCTION -->
+    <section class="intro">
+        <div class="intro-content">
+            <div class="section-title">
+                <h2>Project Cargo Logistics Solutions</h2>
+                <p>Planning and coordination for specialised cargo movements</p>
+            </div>
+
+            <p>
+                Project cargo often involves shipments that require
+                additional planning, specialised transportation arrangements,
+                and careful coordination from origin to destination.
+            </p>
+
+            <p>
+                Royaltex Gold Nigeria Limited supports project cargo
+                logistics through shipment planning, documentation support,
+                transport coordination, and communication throughout
+                the delivery process.
+            </p>
+
+            <p>
+                We work to understand the requirements of each shipment
+                and coordinate suitable logistics arrangements based
+                on cargo specifications and project needs.
+            </p>
+        </div>
+    </section>
+
+    <!-- SERVICES -->
+    <section>
+        <div class="section-title">
+            <h2>Our Project Cargo Services</h2>
+            <p>
+                Logistics support designed around the requirements
+                of specialised and project-related shipments.
+            </p>
+        </div>
+
+        <div class="services-grid">
+
+            <div class="service-card">
+                <div class="icon"></div>
+                <h3>Project Shipment Planning</h3>
+                <p>
+                    Support with planning shipment requirements,
+                    timelines, cargo specifications, and logistics
+                    arrangements for project-related cargo.
+                </p>
+            </div>
+
+            <div class="service-card">
+                <div class="icon"></div>
+                <h3>Oversized Cargo Coordination</h3>
+                <p>
+                    Coordination support for cargo that may require
+                    special transport arrangements due to its size,
+                    weight, or dimensions.
+                </p>
+            </div>
+
+            <div class="service-card">
+                <div class="icon"></div>
+                <h3>Special Handling Requirements</h3>
+                <p>
+                    Assistance in identifying cargo handling needs
+                    and coordinating appropriate arrangements
+                    where required.
+                </p>
+            </div>
+
+            <div class="service-card">
+                <div class="icon"></div>
+                <h3>Route & Transport Coordination</h3>
+                <p>
+                    Coordination of transportation arrangements
+                    and route planning considerations for
+                    project cargo movements.
+                </p>
+            </div>
+
+            <div class="service-card">
+                <div class="icon"></div>
+                <h3>Documentation Support</h3>
+                <p>
+                    Support with shipment documentation and
+                    information required for project cargo
+                    logistics coordination.
+                </p>
+            </div>
+
+            <div class="service-card">
+                <div class="icon"></div>
+                <h3>Cargo Delivery Coordination</h3>
+                <p>
+                    Coordination of delivery arrangements and
+                    communication to support cargo movement
+                    toward its intended destination.
+                </p>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- PROCESS -->
+    <section class="process">
+        <div class="section-title">
+            <h2>Our Project Cargo Process</h2>
+            <p>
+                A structured approach to understanding and coordinating
+                your project cargo requirements.
+            </p>
+        </div>
+
+        <div class="process-grid">
+
+            <div class="process-card">
+                <div class="number">1</div>
+                <h3>Initial Inquiry</h3>
+                <p>
+                    We receive shipment details, cargo dimensions,
+                    weight, origin, destination, and project needs.
+                </p>
+            </div>
+
+            <div class="process-card">
+                <div class="number">2</div>
+                <h3>Cargo Assessment</h3>
+                <p>
+                    We review the cargo information and identify
+                    important logistics and handling considerations.
+                </p>
+            </div>
+
+            <div class="process-card">
+                <div class="number">3</div>
+                <h3>Planning & Coordination</h3>
+                <p>
+                    Suitable transportation and logistics arrangements
+                    are considered and coordinated.
+                </p>
+            </div>
+
+            <div class="process-card">
+                <div class="number">4</div>
+                <h3>Delivery Follow-Up</h3>
+                <p>
+                    We support shipment communication and delivery
+                    coordination based on the agreed arrangements.
+                </p>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- WHY CHOOSE US -->
+    <section class="why-us">
+        <div class="section-title">
+            <h2>Why Choose Royaltex Gold?</h2>
+            <p>
+                A logistics partner focused on coordination,
+                communication, and understanding your cargo needs.
+            </p>
+        </div>
+
+        <div class="why-grid">
+
+            <div class="why-item">
+                <h3>Careful Planning</h3>
+                <p>
+                    We give attention to shipment requirements
+                    and logistics planning considerations.
+                </p>
+            </div>
+
+            <div class="why-item">
+                <h3>Customer Communication</h3>
+                <p>
+                    We value clear communication throughout
+                    the logistics coordination process.
+                </p>
+            </div>
+
+            <div class="why-item">
+                <h3>Flexible Coordination</h3>
+                <p>
+                    Logistics arrangements are considered
+                    according to each cargo's requirements.
+                </p>
+            </div>
+
+            <div class="why-item">
+                <h3>End-to-End Support</h3>
+                <p>
+                    We support shipment planning and coordination
+                    from initial inquiry through delivery arrangements.
+                </p>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- CALL TO ACTION -->
+    <section class="cta">
+        <h2>Have a Project Cargo Requirement?</h2>
+
+        <p>
+            Contact Royaltex Gold Nigeria Limited to discuss
+            your specialised cargo and logistics requirements.
+        </p>
+
+        <a href="contact.html" class="btn">Contact Our Team</a>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <h3>ROYALTEX GOLD NIGERIA LIMITED</h3>
+
+        <p>
+            Providing logistics coordination and cargo
+            transportation support for businesses.
+        </p>
+
+        <div class="footer-links">
+            <a href="index.html">Home</a>
+            <a href="services.html">Services</a>
+            <a href="shipping.html">Shipping</a>
+            <a href="contact.html">Contact</a>
+        </div>
+
+        <p>
+            &copy; <span id="year"></span>
+            Royaltex Gold Nigeria Limited. All Rights Reserved.
+        </p>
+    </footer>
+
+    <!-- WHATSAPP BUTTON -->
+    <a href="https://wa.me/2348051497361" class="whatsapp" target="_blank">
+        WhatsApp Us
+    </a>
+
+    <!-- JAVASCRIPT -->
+    <script>
+        function toggleMenu() {
+            document.getElementById("navMenu").classList.toggle("show");
+        }
+
+        document.getElementById("year").textContent =
+            new Date().getFullYear();
+    </script>
+
+</body>
+</html>

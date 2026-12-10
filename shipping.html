@@ -1,0 +1,883 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Shipping Solutions | Royaltex Gold Nigeria Limited</title>
+
+    <meta name="description" content="Explore shipping solutions from Royaltex Gold Nigeria Limited, including air freight, sea freight, land transportation and international shipping enquiries.">
+
+    <style>
+        :root {
+            --navy: #101d32;
+            --gold: #d9b46a;
+            --white: #ffffff;
+            --grey: #f3f5f8;
+            --text: #586477;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            line-height: 1.7;
+            color: var(--text);
+            background: var(--white);
+        }
+
+        a {
+            text-decoration: none;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: auto;
+        }
+
+        /* NAVIGATION */
+
+        header {
+            background: var(--navy);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 0;
+        }
+
+        .logo {
+            color: var(--white);
+            font-size: 21px;
+            font-weight: bold;
+        }
+
+        .logo span {
+            color: var(--gold);
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 25px;
+        }
+
+        .nav-links a {
+            color: var(--white);
+            font-size: 14px;
+            transition: 0.3s;
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: var(--gold);
+        }
+
+        .quote-btn {
+            background: var(--gold);
+            color: var(--navy) !important;
+            padding: 10px 18px;
+            border-radius: 5px;
+            font-weight: bold;
+        }
+
+        .menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            color: white;
+            font-size: 28px;
+            cursor: pointer;
+        }
+
+        /* HERO SECTION */
+
+        .hero {
+            background:
+                linear-gradient(rgba(16, 29, 50, 0.85),
+                rgba(16, 29, 50, 0.85)),
+                url("https://images.unsplash.com/photo-1494412519320-aa613dfb7738?auto=format&fit=crop&w=1600&q=80");
+
+            background-size: cover;
+            background-position: center;
+            padding: 110px 0;
+            color: var(--white);
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 48px;
+            margin-bottom: 20px;
+        }
+
+        .hero h1 span {
+            color: var(--gold);
+        }
+
+        .hero p {
+            max-width: 700px;
+            margin: auto;
+            font-size: 17px;
+        }
+
+        .breadcrumb {
+            margin-top: 20px;
+            font-size: 14px;
+        }
+
+        .breadcrumb a {
+            color: var(--gold);
+        }
+
+        .hero-btn {
+            display: inline-block;
+            background: var(--gold);
+            color: var(--navy);
+            padding: 13px 25px;
+            border-radius: 5px;
+            font-weight: bold;
+            margin-top: 30px;
+            transition: 0.3s;
+        }
+
+        .hero-btn:hover {
+            background: var(--white);
+        }
+
+        /* SECTION HEADINGS */
+
+        .section-heading {
+            text-align: center;
+            margin-bottom: 45px;
+        }
+
+        .section-heading small {
+            color: var(--gold);
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .section-heading h2 {
+            color: var(--navy);
+            font-size: 35px;
+            margin: 10px 0;
+        }
+
+        .section-heading p {
+            max-width: 700px;
+            margin: auto;
+        }
+
+        /* INTRO */
+
+        .intro {
+            padding: 80px 0;
+        }
+
+        /* SHIPPING OPTIONS */
+
+        .shipping-options {
+            background: var(--grey);
+            padding: 80px 0;
+        }
+
+        .shipping-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+        }
+
+        .shipping-card {
+            background: var(--white);
+            border-radius: 10px;
+            overflow: hidden;
+            border: 1px solid #e5e8ed;
+            transition: 0.3s;
+        }
+
+        .shipping-card:hover {
+            transform: translateY(-7px);
+            box-shadow: 0 15px 35px rgba(16, 29, 50, 0.10);
+            border-color: var(--gold);
+        }
+
+        .shipping-image {
+            height: 220px;
+            background-size: cover;
+            background-position: center;
+        }
+
+        .air-image {
+            background-image: url("https://images.unsplash.com/photo-1436491865332-7a61a109cc05?auto=format&fit=crop&w=900&q=80");
+        }
+
+        .sea-image {
+            background-image: url("https://images.unsplash.com/photo-1494412519320-aa613dfb7738?auto=format&fit=crop&w=900&q=80");
+        }
+ 
+    .land-image {
+    background-image: url("https://cloudfront-us-east-1.images.arcpublishing.com/infobae/O5QJMR6PPZHRZDP7AYV6J3XNSM.jpg");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    height: 220px;
+    width: 100%;
+    border-radius: 10px;
+}
+
+        
+
+        .shipping-content {
+            padding: 25px;
+        }
+
+        .shipping-content h3 {
+            color: var(--navy);
+            font-size: 22px;
+            margin-bottom: 12px;
+        }
+
+        .shipping-content p {
+            font-size: 15px;
+            margin-bottom: 20px;
+        }
+
+        .shipping-content a {
+            color: var(--navy);
+            font-weight: bold;
+        }
+
+        .shipping-content a:hover {
+            color: var(--gold);
+        }
+
+        /* INTERNATIONAL SHIPPING */
+
+        .international {
+            padding: 80px 0;
+        }
+
+        .international-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: center;
+        }
+
+        .international-image {
+            height: 420px;
+            border-radius: 10px;
+            background-image: url("https://images.unsplash.com/photo-1524522173746-f628baad3644?auto=format&fit=crop&w=1000&q=80");
+            background-size: cover;
+            background-position: center;
+        }
+
+        .international-text small {
+            color: var(--gold);
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .international-text h2 {
+            color: var(--navy);
+            font-size: 35px;
+            margin: 15px 0;
+        }
+
+        .international-text p {
+            margin-bottom: 20px;
+        }
+
+        .international-text ul {
+            list-style: none;
+            margin-bottom: 25px;
+        }
+
+        .international-text ul li {
+            margin-bottom: 12px;
+        }
+
+        .international-text ul li::before {
+            content: "✓ ";
+            color: var(--gold);
+            font-weight: bold;
+        }
+
+        .primary-btn {
+            display: inline-block;
+            background: var(--navy);
+            color: var(--white);
+            padding: 13px 25px;
+            border-radius: 5px;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .primary-btn:hover {
+            background: var(--gold);
+            color: var(--navy);
+        }
+
+        /* SHIPPING PROCESS */
+
+        .process {
+            background: var(--grey);
+            padding: 80px 0;
+        }
+
+        .process-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 25px;
+        }
+
+        .process-card {
+            background: var(--white);
+            text-align: center;
+            padding: 30px 20px;
+            border-radius: 8px;
+        }
+
+        .process-number {
+            width: 60px;
+            height: 60px;
+            background: var(--navy);
+            color: var(--gold);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin: 0 auto 20px;
+            border-radius: 50%;
+            font-size: 22px;
+            font-weight: bold;
+        }
+
+        .process-card h3 {
+            color: var(--navy);
+            margin-bottom: 10px;
+        }
+
+        /* CTA */
+
+        .cta {
+            background: var(--navy);
+            color: var(--white);
+            padding: 80px 0;
+            text-align: center;
+        }
+
+        .cta h2 {
+            font-size: 35px;
+            margin-bottom: 15px;
+        }
+
+        .cta p {
+            max-width: 700px;
+            margin: auto;
+        }
+
+        .cta-btn {
+            display: inline-block;
+            background: var(--gold);
+            color: var(--navy);
+            padding: 13px 25px;
+            border-radius: 5px;
+            font-weight: bold;
+            margin-top: 25px;
+        }
+
+        .cta-btn:hover {
+            background: var(--white);
+        }
+
+        /* FOOTER */
+
+        footer {
+            background: #091323;
+            color: #cbd2dc;
+            padding: 60px 0 20px;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr;
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        footer h3 {
+            color: var(--white);
+            margin-bottom: 20px;
+        }
+
+        footer p {
+            font-size: 14px;
+            margin-bottom: 10px;
+        }
+
+        footer a {
+            display: block;
+            color: #cbd2dc;
+            margin-bottom: 10px;
+            font-size: 14px;
+        }
+
+        footer a:hover {
+            color: var(--gold);
+        }
+
+        .copyright {
+            text-align: center;
+            border-top: 1px solid #263247;
+            padding-top: 20px;
+            font-size: 13px;
+        }
+
+        /* WHATSAPP BUTTON */
+
+        .whatsapp {
+            position: fixed;
+            bottom: 25px;
+            right: 25px;
+            background: #25d366;
+            color: white;
+            padding: 14px 18px;
+            border-radius: 50px;
+            font-weight: bold;
+            z-index: 999;
+        }
+
+        /* RESPONSIVE */
+
+        @media (max-width: 900px) {
+            .shipping-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .process-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .nav-links {
+                gap: 15px;
+            }
+
+            .nav-links a {
+                font-size: 12px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .menu-btn {
+                display: block;
+            }
+
+            .nav-links {
+                display: none;
+                flex-direction: column;
+                position: absolute;
+                top: 75px;
+                left: 0;
+                width: 100%;
+                background: var(--navy);
+                padding: 25px;
+            }
+
+            .nav-links.active {
+                display: flex;
+            }
+
+            .hero h1 {
+                font-size: 35px;
+            }
+
+            .shipping-grid,
+            .process-grid,
+            .international-grid,
+            .footer-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .international-image {
+                height: 300px;
+            }
+
+            .section-heading h2,
+            .international-text h2,
+            .cta h2 {
+                font-size: 28px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVIGATION -->
+    <header>
+        <div class="container navbar">
+
+            <a href="index.html" class="logo">
+                ROYALTEX <span>GOLD</span>
+            </a>
+
+            <button class="menu-btn" id="menuBtn" aria-label="Toggle navigation">
+                ☰
+            </button>
+
+            <nav class="nav-links" id="navLinks">
+                <a href="index.html">Home</a>
+                <a href="about.html">About Us</a>
+                <a href="services.html">Services</a>
+                <a href="shipping.html" class="active">Shipping</a>
+                <a href="contact.html">Contact</a>
+                <a href="contact.html" class="quote-btn">Request a Quote</a>
+            </nav>
+
+        </div>
+    </header>
+
+    <!-- HERO -->
+    <section class="hero">
+        <div class="container">
+
+            <h1>Shipping <span>Solutions</span></h1>
+
+            <p>
+                Helping businesses move goods through shipping
+                solutions designed around their cargo,
+                destinations, and logistics requirements.
+            </p>
+
+            <a href="contact.html" class="hero-btn">
+                Request a Shipping Quote
+            </a>
+
+            <div class="breadcrumb">
+                <a href="index.html">Home</a> /
+                <a href="services.html">Services</a> /
+                Shipping Solutions
+            </div>
+
+        </div>
+    </section>
+
+    <!-- INTRODUCTION -->
+    <section class="intro">
+        <div class="container">
+
+            <div class="section-heading">
+                <small>Moving Goods With Purpose</small>
+
+                <h2>Shipping Made Simple</h2>
+
+                <p>
+                    Whether you are moving cargo locally or
+                    exploring international shipping options,
+                    Royaltex Gold Nigeria Limited aims to help
+                    coordinate your shipping requirements.
+                    Contact us to discuss your shipment and
+                    the options available for your needs.
+                </p>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- SHIPPING OPTIONS -->
+    <section class="shipping-options">
+        <div class="container">
+
+            <div class="section-heading">
+                <small>Our Shipping Options</small>
+
+                <h2>Choose the Right Shipping Method</h2>
+
+                <p>
+                    Different cargo needs may require different
+                    transportation methods. Explore these options
+                    and contact us to confirm availability.
+                </p>
+            </div>
+
+            <div class="shipping-grid">
+
+                <!-- AIR FREIGHT -->
+                <div class="shipping-card">
+
+                    <div class="shipping-image air-image"></div>
+
+                    <div class="shipping-content">
+                        <h3>Air Freight</h3>
+
+                        <p>
+                            Air freight is a transportation option
+                            for cargo that may require faster
+                            movement over long distances.
+                            Availability, pricing and transit time
+                            depend on the shipment.
+                        </p>
+
+                        <a href="contact.html">Enquire About Air Freight →</a>
+                    </div>
+
+                </div>
+
+                <!-- SEA FREIGHT -->
+                <div class="shipping-card">
+
+                    <div class="shipping-image sea-image"></div>
+
+                    <div class="shipping-content">
+                        <h3>Sea Freight</h3>
+
+                        <p>
+                            Sea freight is commonly used for
+                            larger shipments and cargo moving
+                            between international ports.
+                            Contact us to discuss your cargo
+                            and shipping requirements.
+                        </p>
+
+                        <a href="contact.html">Enquire About Sea Freight →</a>
+                    </div>
+
+                </div>
+
+                <!-- LAND TRANSPORTATION -->
+                <div class="shipping-card">
+
+                    <div class="shipping-image land-image"></div>
+
+                    <div class="shipping-content">
+                        <h3>Land Transportation</h3>
+
+                        <p>
+                            Land transportation supports the
+                            movement of goods by road between
+                            locations. Ask us about available
+                            transportation arrangements for
+                            your shipment.
+                        </p>
+
+                        <a href="contact.html">Enquire About Land Transport →</a>
+                    </div>
+
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- INTERNATIONAL SHIPPING -->
+    <section class="international">
+        <div class="container">
+
+            <div class="international-grid">
+
+                <div class="international-image"></div>
+
+                <div class="international-text">
+
+                    <small>International Shipping</small>
+
+                    <h2>Connecting Businesses Across Borders</h2>
+
+                    <p>
+                        International shipping involves moving
+                        goods between countries. Each shipment
+                        may require different transportation
+                        arrangements, documentation and
+                        customs procedures.
+                    </p>
+
+                    <ul>
+                        <li>Shipment planning and coordination</li>
+                        <li>International cargo movement enquiries</li>
+                        <li>Shipping method discussions</li>
+                        <li>Documentation and requirements enquiries</li>
+                    </ul>
+
+                    <a href="contact.html" class="primary-btn">
+                        Discuss Your Shipment
+                    </a>
+
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- SHIPPING PROCESS -->
+    <section class="process">
+        <div class="container">
+
+            <div class="section-heading">
+                <small>How It Works</small>
+
+                <h2>Our Shipping Process</h2>
+
+                <p>
+                    A simple outline of how a shipping enquiry
+                    may be handled. The actual process depends
+                    on the shipment and services confirmed.
+                </p>
+            </div>
+
+            <div class="process-grid">
+
+                <div class="process-card">
+                    <div class="process-number">01</div>
+
+                    <h3>Make an Enquiry</h3>
+
+                    <p>
+                        Tell us about your cargo,
+                        destination and shipping needs.
+                    </p>
+                </div>
+
+                <div class="process-card">
+                    <div class="process-number">02</div>
+
+                    <h3>Discuss Options</h3>
+
+                    <p>
+                        Discuss possible shipping methods,
+                        requirements and arrangements.
+                    </p>
+                </div>
+
+                <div class="process-card">
+                    <div class="process-number">03</div>
+
+                    <h3>Confirm Details</h3>
+
+                    <p>
+                        Confirm the shipment details,
+                        costs and arrangements with the company.
+                    </p>
+                </div>
+
+                <div class="process-card">
+                    <div class="process-number">04</div>
+
+                    <h3>Shipment Coordination</h3>
+
+                    <p>
+                        Proceed with the agreed shipment
+                        arrangements and communication.
+                    </p>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="cta">
+        <div class="container">
+
+            <h2>Ready to Discuss Your Shipment?</h2>
+
+            <p>
+                Contact Royaltex Gold Nigeria Limited to
+                discuss your cargo, destination and
+                shipping requirements.
+            </p>
+
+            <a href="contact.html" class="cta-btn">
+                Request a Quote
+            </a>
+
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="container">
+
+            <div class="footer-grid">
+
+                <div>
+                    <h3>
+                        ROYALTEX
+                        <span style="color: #d9b46a;">GOLD</span>
+                    </h3>
+
+                    <p>
+                        Connecting Businesses. Delivering Beyond Borders.
+                    </p>
+
+                    <p>
+                        Royaltex Gold Nigeria Limited provides
+                        logistics and shipping service solutions
+                        for businesses and individuals.
+                    </p>
+                </div>
+
+                <div>
+                    <h3>Quick Links</h3>
+
+                    <a href="index.html">Home</a>
+                    <a href="about.html">About Us</a>
+                    <a href="services.html">Our Services</a>
+                    <a href="shipping.html">Shipping Solutions</a>
+                    <a href="contact.html">Contact Us</a>
+                </div>
+
+                <div>
+                    <h3>Shipping</h3>
+
+                    <a href="#air">Air Freight</a>
+                    <a href="#sea">Sea Freight</a>
+                    <a href="#land">Land Transportation</a>
+                    <a href="contact.html">International Shipping</a>
+                    <a href="contact.html">Request a Quote</a>
+                </div>
+
+            </div>
+
+            <div class="copyright">
+                <p>
+                    &copy; 2026 Royaltex Gold Nigeria Limited.
+                    All Rights Reserved.
+                </p>
+            </div>
+
+        </div>
+    </footer>
+
+    <!-- WHATSAPP -->
+    <a href="https://wa.me/2348051497361"
+       class="whatsapp"
+       target="_blank"
+       rel="noopener noreferrer">
+        WhatsApp Us
+    </a>
+
+    <!-- JAVASCRIPT -->
+    <script>
+        const menuBtn = document.getElementById("menuBtn");
+        const navLinks = document.getElementById("navLinks");
+
+        menuBtn.addEventListener("click", function () {
+            navLinks.classList.toggle("active");
+        });
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,947 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description" content="RoyaltexGold Nigeria Limited provides shipping, freight forwarding, import and export, cargo consolidation and general contracting services.">
+
+    <title>RoyaltexGold Nigeria Limited | Global Logistics</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            color: #17243a;
+            background: #ffffff;
+            line-height: 1.6;
+        }
+
+        :root {
+            --navy: #101d32;
+            --gold: #d9b46a;
+            --white: #ffffff;
+            --grey: #f3f5f8;
+            --text: #586477;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: auto;
+        }
+
+        /* HEADER */
+
+        header {
+            background: var(--navy);
+            color: white;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .navbar {
+            min-height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .logo {
+            color: var(--gold);
+            font-size: 22px;
+            font-weight: 800;
+            letter-spacing: 1px;
+        }
+
+        .logo span {
+            display: block;
+            color: white;
+            font-size: 10px;
+            letter-spacing: 4px;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 27px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            font-size: 14px;
+            transition: 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--gold);
+        }
+
+        .quote-btn {
+            background: var(--gold);
+            color: var(--navy);
+            padding: 12px 20px;
+            border-radius: 4px;
+            font-weight: bold;
+            display: inline-block;
+            transition: 0.3s;
+        }
+
+        .quote-btn:hover {
+            background: white;
+        }
+
+        .menu-btn {
+            display: none;
+            border: none;
+            color: white;
+            background: none;
+            font-size: 27px;
+            cursor: pointer;
+        }
+
+        /* HERO */
+
+        .hero {
+            min-height: 620px;
+            background:
+                linear-gradient(
+                    90deg,
+                    rgba(8, 20, 39, 0.94),
+                    rgba(8, 20, 39, 0.45)
+                ),
+                url("https://images.unsplash.com/photo-1494412651409-8963ce7935a7?auto=format&fit=crop&w=1800&q=85")
+                center/cover no-repeat;
+
+            display: flex;
+            align-items: center;
+            color: white;
+        }
+
+        .hero-content {
+            max-width: 700px;
+        }
+
+        .hero-label {
+            color: var(--gold);
+            font-size: 13px;
+            letter-spacing: 3px;
+            font-weight: bold;
+            margin-bottom: 20px;
+        }
+
+        .hero h1 {
+            font-size: clamp(38px, 6vw, 68px);
+            line-height: 1.12;
+            margin-bottom: 25px;
+        }
+
+        .hero h1 span {
+            color: var(--gold);
+        }
+
+        .hero p {
+            font-size: 17px;
+            color: #e0e5ed;
+            max-width: 550px;
+            margin-bottom: 35px;
+        }
+
+        .hero-actions {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .outline-btn {
+            border: 1px solid white;
+            padding: 12px 20px;
+            border-radius: 4px;
+            color: white;
+        }
+
+        .outline-btn:hover {
+            background: white;
+            color: var(--navy);
+        }
+
+        /* GENERAL SECTIONS */
+
+        section {
+            padding: 85px 0;
+        }
+
+        .section-heading {
+            text-align: center;
+            max-width: 700px;
+            margin: 0 auto 45px;
+        }
+
+        .section-heading small {
+            color: #b18a42;
+            font-weight: bold;
+            letter-spacing: 2px;
+        }
+
+        .section-heading h2 {
+            font-size: clamp(28px, 4vw, 40px);
+            color: var(--navy);
+            margin: 10px 0;
+        }
+
+        .section-heading p {
+            color: var(--text);
+        }
+
+        /* ABOUT */
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 55px;
+            align-items: center;
+        }
+
+        .about-image img {
+            width: 100%;
+            height: 390px;
+            object-fit: cover;
+            border-radius: 8px;
+        }
+
+        .about-content small {
+            color: #b18a42;
+            font-weight: bold;
+            letter-spacing: 2px;
+        }
+
+        .about-content h2 {
+            font-size: 36px;
+            line-height: 1.2;
+            margin: 15px 0;
+            color: var(--navy);
+        }
+
+        .about-content p {
+            color: var(--text);
+            margin-bottom: 20px;
+        }
+
+        /* SERVICES */
+
+        .services {
+            background: var(--grey);
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 22px;
+        }
+
+        .service-card {
+            background: white;
+            padding: 30px;
+            border-radius: 7px;
+            border-bottom: 3px solid transparent;
+            transition: 0.3s;
+        }
+
+        .service-card:hover {
+            transform: translateY(-7px);
+            border-color: var(--gold);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.06);
+        }
+
+        .service-icon {
+            font-size: 35px;
+            margin-bottom: 15px;
+        }
+
+        .service-card h3 {
+            color: var(--navy);
+            margin-bottom: 12px;
+        }
+
+        .service-card p {
+            color: var(--text);
+            font-size: 14px;
+        }
+
+        /* WHY CHOOSE US */
+
+        .why-us {
+            background: var(--navy);
+            color: white;
+        }
+
+        .why-us .section-heading h2 {
+            color: white;
+        }
+
+        .why-us .section-heading p {
+            color: #c2cbd8;
+        }
+
+        .why-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+        }
+
+        .why-card {
+            padding: 25px;
+            border: 1px solid rgba(255,255,255,0.15);
+            border-radius: 6px;
+        }
+
+        .why-card h3 {
+            color: var(--gold);
+            margin-bottom: 10px;
+        }
+
+        .why-card p {
+            color: #c2cbd8;
+            font-size: 14px;
+        }
+
+        /* PROCESS */
+
+        .process-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+            text-align: center;
+        }
+
+        .process-number {
+            width: 55px;
+            height: 55px;
+            border-radius: 50%;
+            background: var(--navy);
+            color: var(--gold);
+            display: grid;
+            place-items: center;
+            font-size: 20px;
+            font-weight: bold;
+            margin: 0 auto 18px;
+        }
+
+        .process-grid h3 {
+            margin-bottom: 8px;
+            color: var(--navy);
+        }
+
+        .process-grid p {
+            color: var(--text);
+            font-size: 14px;
+        }
+
+        /* CTA */
+
+        .cta {
+            background:
+                linear-gradient(rgba(16,29,50,0.91), rgba(16,29,50,0.91)),
+                url("https://images.unsplash.com/photo-1578575437130-527eed3abbec?auto=format&fit=crop&w=1600&q=80")
+                center/cover;
+            text-align: center;
+            color: white;
+        }
+
+        .cta h2 {
+            font-size: clamp(28px, 4vw, 42px);
+            margin-bottom: 15px;
+        }
+
+        .cta p {
+            color: #d0d7e2;
+            margin-bottom: 25px;
+        }
+
+        /* FOOTER */
+
+        footer {
+            background: #091424;
+            color: white;
+            padding: 55px 0 20px;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr;
+            gap: 40px;
+            margin-bottom: 35px;
+        }
+
+        footer h3 {
+            color: var(--gold);
+            margin-bottom: 15px;
+        }
+
+        footer p, footer a {
+            color: #b8c2d0;
+            font-size: 14px;
+        }
+
+        footer ul {
+            list-style: none;
+        }
+
+        footer li {
+            margin-bottom: 9px;
+        }
+
+        footer a:hover {
+            color: var(--gold);
+        }
+
+        .copyright {
+            border-top: 1px solid #263348;
+            padding-top: 20px;
+            text-align: center;
+            color: #8996a8;
+            font-size: 12px;
+        }
+
+        /* WHATSAPP */
+
+        .whatsapp {
+            position: fixed;
+            right: 22px;
+            bottom: 22px;
+            width: 55px;
+            height: 55px;
+            background: #25d366;
+            color: white;
+            display: grid;
+            place-items: center;
+            border-radius: 50%;
+            font-size: 27px;
+            z-index: 1001;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        /* MOBILE RESPONSIVENESS */
+
+        @media (max-width: 850px) {
+            .menu-btn {
+                display: block;
+            }
+
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 80px;
+                left: 0;
+                width: 100%;
+                background: var(--navy);
+                flex-direction: column;
+                padding: 25px;
+                gap: 22px;
+            }
+
+            .nav-links.active {
+                display: flex;
+            }
+
+            .about-grid {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+
+            .services-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .why-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .process-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 550px) {
+            .hero {
+                min-height: 550px;
+            }
+
+            .services-grid,
+            .why-grid,
+            .process-grid,
+            .footer-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .tracking-form {
+                flex-direction: column;
+            }
+
+            .tracking-box {
+                padding: 25px 18px;
+            }
+
+            section {
+                padding: 65px 0;
+            }
+
+            .about-content h2 {
+                font-size: 29px;
+            }
+        }
+
+        /* Royaltex Gold Logo */
+
+.logo {
+    display: flex;
+    align-items: center;
+}
+
+.company-logo {
+    width: 140px;
+    max-width: 100%;
+    height: auto;
+    object-fit: contain;
+    display: block;
+}
+
+@media (max-width: 768px) {
+    .company-logo {
+        width: 130px;
+    }
+}
+    </style>
+</head>
+
+<body>
+
+    <!-- HEADER -->
+
+    <header>
+        <div class="container navbar">
+
+            
+<img src="images/royaltex-logo-transparent.png"
+     alt="Royaltex Gold Nigeria Limited"
+     class="company-logo">
+
+
+            <button class="menu-btn"
+                id="menuBtn"
+                aria-label="Toggle navigation"
+                aria-expanded="false">
+                ☰
+            </button>
+
+            <ul class="nav-links" id="navLinks">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="about.html">About Us</a></li>
+                <li><a href="services.html">Services</a></li>
+                <li><a href="shipping.html">Shipping</a></li>
+                <li><a href="contact.html">Contact</a></li>
+                    <a href="contact.html" class="quote-btn">
+                        Request a Quote
+                    </a>
+                </li>
+            </ul>
+
+        </div>
+    </header>
+
+
+    <!-- HERO SECTION -->
+
+    <section class="hero">
+        <div class="container hero-content">
+
+            <div class="hero-label">
+                YOUR TRUSTED LOGISTICS PARTNER
+            </div>
+
+            <h1>
+                Connecting Businesses.
+                <span>Delivering Beyond Borders.</span>
+            </h1>
+
+            <p>
+                RoyaltexGold Nigeria Limited provides shipping,
+                freight forwarding, import and export, cargo
+                consolidation and general contracting solutions
+                designed to move your business forward.
+            </p>
+
+            <div class="hero-actions">
+                <a href="contact.html" class="quote-btn">
+                    Request a Quote
+                </a>
+
+                <a href="services.html" class="outline-btn">
+                    Explore Our Services
+                </a>
+            </div>
+
+        </div>
+    </section>
+
+
+    <!-- ABOUT SECTION -->
+
+    <section>
+        <div class="container about-grid">
+
+            <div class="about-image">
+                <img
+                    src="https://images.unsplash.com/photo-1494412651409-8963ce7935a7?auto=format&fit=crop&w=1000&q=85"
+                    alt="Cargo containers at a shipping port">
+            </div>
+
+            <div class="about-content">
+
+                <small>ABOUT ROYALTEXGOLD</small>
+
+                <h2>
+                    Moving Goods.
+                    Building Connections.
+                    Creating Opportunities.
+                </h2>
+
+                <p>
+                    RoyaltexGold Nigeria Limited is focused on
+                    providing shipping, freight forwarding,
+                    import and export, cargo consolidation and
+                    general contracting services.
+                </p>
+
+                <p>
+                    Our goal is to simplify logistics and help
+                    businesses connect with opportunities
+                    through dependable cargo and trade solutions.
+                </p>
+
+                <a href="about.html" class="quote-btn">
+                    Discover Our Company
+                </a>
+
+            </div>
+
+        </div>
+    </section>
+
+
+    <!-- SERVICES SECTION -->
+
+    <section class="services">
+        <div class="container">
+
+            <div class="section-heading">
+                <small>WHAT WE DO</small>
+                <h2>Our Core Services</h2>
+                <p>
+                    Comprehensive logistics and trade solutions
+                    designed to support businesses and individuals.
+                </p>
+            </div>
+
+            <div class="services-grid">
+
+                <div class="service-card">
+                    <div class="service-icon"></div>
+                    <h3>Shipping Services</h3>
+                    <p>
+                        Cargo transportation solutions for
+                        businesses and individuals.
+                    </p>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-icon"></div>
+                    <h3>Freight Forwarding</h3>
+                    <p>
+                        Coordination of cargo transportation
+                        and logistics operations.
+                    </p>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-icon"></div>
+                    <h3>Import & Export</h3>
+                    <p>
+                        Support for international trade and
+                        cross-border cargo movement.
+                    </p>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-icon"></div>
+                    <h3>Cargo Consolidation</h3>
+                    <p>
+                        Combining compatible shipments to
+                        support efficient cargo transportation.
+                    </p>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-icon"></div>
+                    <h3>General Contracting</h3>
+                    <p>
+                        Contracting solutions tailored to
+                        agreed business and project requirements.
+                    </p>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-icon"></div>
+                    <h3>Logistics Solutions</h3>
+                    <p>
+                        Coordinated logistics support for
+                        different cargo transportation needs.
+                    </p>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+
+    <!-- WHY CHOOSE US -->
+
+    <section class="why-us">
+        <div class="container">
+
+            <div class="section-heading">
+                <small>WHY ROYALTEXGOLD</small>
+                <h2>Why Work With Us?</h2>
+                <p>
+                    We aim to make cargo movement and logistics
+                    easier through professional service and
+                    customer-focused solutions.
+                </p>
+            </div>
+
+            <div class="why-grid">
+
+                <div class="why-card">
+                    <h3>Customer Focus</h3>
+                    <p>
+                        We aim to understand customer needs and
+                        provide solutions suited to their
+                        requirements.
+                    </p>
+                </div>
+
+                <div class="why-card">
+                    <h3>Professional Service</h3>
+                    <p>
+                        We value clear communication and
+                        responsible handling of business
+                        enquiries.
+                    </p>
+                </div>
+
+                <div class="why-card">
+                    <h3>Logistics Expertise</h3>
+                    <p>
+                        Our services are focused on shipping,
+                        freight forwarding and international trade.
+                    </p>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+
+    <!-- SHIPPING PROCESS -->
+
+    <section>
+        <div class="container">
+
+            <div class="section-heading">
+                <small>HOW IT WORKS</small>
+                <h2>Our Shipping Process</h2>
+                <p>
+                    A simple approach to getting your cargo
+                    transportation enquiry started.
+                </p>
+            </div>
+
+            <div class="process-grid">
+
+                <div>
+                    <div class="process-number">01</div>
+                    <h3>Contact Us</h3>
+                    <p>
+                        Tell us about your cargo and
+                        transportation needs.
+                    </p>
+                </div>
+
+                <div>
+                    <div class="process-number">02</div>
+                    <h3>Get a Quote</h3>
+                    <p>
+                        Receive a quotation based on your
+                        shipment requirements.
+                    </p>
+                </div>
+
+                <div>
+                    <div class="process-number">03</div>
+                    <h3>Shipment Planning</h3>
+                    <p>
+                        Agree on the logistics arrangements
+                        for your shipment.
+                    </p>
+                </div>
+
+                <div>
+                    <div class="process-number">04</div>
+                    <h3>Delivery</h3>
+                    <p>
+                        Follow the agreed shipment and
+                        delivery arrangements.
+                    </p>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+
+    <!-- CALL TO ACTION -->
+
+    <section class="cta">
+        <div class="container">
+
+            <h2>Ready to Move Your Cargo?</h2>
+
+            <p>
+                Let RoyaltexGold Nigeria Limited help you
+                explore the right logistics solution.
+            </p>
+
+            <a href="contact.html" class="quote-btn">
+                Request a Shipping Quote
+            </a>
+
+        </div>
+    </section>
+
+
+    <!-- FOOTER -->
+
+    <footer>
+        <div class="container">
+
+            <div class="footer-grid">
+
+                <div>
+                    <h3>ROYALTEXGOLD</h3>
+
+                    <p>
+                        RoyaltexGold Nigeria Limited provides
+                        shipping, freight forwarding, import
+                        and export, cargo consolidation and
+                        general contracting services.
+                    </p>
+                </div>
+
+                <div>
+                    <h3>Quick Links</h3>
+
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="services.html">Our Services</a></li>
+                        <li><a href="shipping.html">Shipping</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h3>Contact</h3>
+
+                    <ul>
+                        <li><a href="contact.html">Contact Us</a></li>
+                        <li><a href="contact.html">Request a Quote</a></li>
+                        <li>Nigeria</li>
+                    </ul>
+                </div>
+
+            </div>
+
+            <div class="copyright">
+                © 2026 RoyaltexGold Nigeria Limited.
+                All Rights Reserved.
+            </div>
+
+        </div>
+    </footer>
+
+
+    <!-- WHATSAPP BUTTON -->
+
+    <!-- Replace 2348000000000 with the real company number -->
+
+    <a
+        href="https://wa.me/2348051497361"
+        class="whatsapp"
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="Contact us on WhatsApp">
+
+        
+
+    </a>
+
+
+    <!-- MOBILE MENU SCRIPT -->
+
+    <script>
+        const menuBtn = document.getElementById("menuBtn");
+        const navLinks = document.getElementById("navLinks");
+
+        menuBtn.addEventListener("click", function () {
+
+            navLinks.classList.toggle("active");
+
+            const isOpen = navLinks.classList.contains("active");
+
+            menuBtn.setAttribute("aria-expanded", isOpen);
+
+            menuBtn.textContent = isOpen ? "✕" : "☰";
+
+        });
+
+        // Close menu after selecting a link
+
+        document.querySelectorAll(".nav-links a").forEach(link => {
+
+            link.addEventListener("click", function () {
+
+                navLinks.classList.remove("active");
+
+                menuBtn.setAttribute("aria-expanded", "false");
+
+                menuBtn.textContent = "☰";
+
+            });
+
+        });
+    </script>
+
+</body>
+</html>
