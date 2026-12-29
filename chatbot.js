@@ -1,14 +1,19 @@
 
 /* =====================================
    ROYALTEX GOLD CUSTOMER SERVICE CHATBOT
+   Responsive, compact and customer-friendly
    ===================================== */
 
 (function () {
-    // COMPANY SETTINGS
+    "use strict";
+
     const COMPANY = {
         name: "Royaltex Gold Nigeria Limited",
-        whatsapp: "2347085355155"
+        whatsapp: "2347085355155",
+        displayPhone: "07085355155"
     };
+
+    if (document.getElementById("royal-chat-button")) return;
 
     // CHATBOT DESIGN
     const style = document.createElement("style");
@@ -16,79 +21,102 @@
     style.textContent = `
         #royal-chat-button {
             position: fixed;
-            bottom: 22px;
             right: 22px;
+            bottom: 22px;
             z-index: 99999;
             background: #101d32;
             color: #f5d76e;
             border: 2px solid #d9b46a;
             border-radius: 40px;
-            padding: 15px 22px;
-            font-weight: bold;
+            padding: 14px 20px;
+            font-weight: 700;
             cursor: pointer;
             box-shadow: 0 5px 20px #0003;
             font-size: 14px;
+            font-family: Arial, sans-serif;
         }
 
         #royal-chat-window {
             display: none;
             position: fixed;
-            bottom: 90px;
             right: 22px;
+            bottom: 88px;
             width: 360px;
-            max-width: calc(100vw - 30px);
             height: 500px;
-            max-height: 75vh;
+            max-width: calc(100vw - 32px);
+            max-height: calc(100vh - 112px);
             background: #fff;
-            border-radius: 15px;
+            border: 1px solid #e5e7eb;
+            border-radius: 16px;
             overflow: hidden;
             box-shadow: 0 8px 35px #0004;
             z-index: 99999;
             font-family: Arial, sans-serif;
             flex-direction: column;
+            box-sizing: border-box;
+        }
+
+        #royal-chat-window *,
+        #royal-chat-window *::before,
+        #royal-chat-window *::after {
+            box-sizing: border-box;
         }
 
         #royal-chat-header {
+            flex: 0 0 auto;
             background: #101d32;
             color: white;
-            padding: 17px;
+            padding: 14px 16px;
             display: flex;
             align-items: center;
             justify-content: space-between;
+            gap: 12px;
         }
 
         #royal-chat-header strong {
             color: #f5d76e;
             display: block;
-            margin-bottom: 5px;
+            margin-bottom: 4px;
+            font-size: 14px;
         }
 
         #royal-chat-header small {
-            color: #ddd;
+            color: #e1e5ec;
+            font-size: 11px;
         }
 
         #royal-chat-close {
-            background: none;
-            border: none;
+            flex: 0 0 34px;
+            width: 34px;
+            height: 34px;
+            display: grid;
+            place-items: center;
+            background: rgba(255,255,255,.12);
+            border: 1px solid rgba(255,255,255,.25);
+            border-radius: 50%;
             color: white;
-            font-size: 26px;
+            font-size: 23px;
+            line-height: 1;
             cursor: pointer;
         }
 
         #royal-chat-messages {
-            flex: 1;
-            padding: 15px;
+            flex: 1 1 auto;
+            min-height: 0;
+            padding: 14px;
             overflow-y: auto;
+            overscroll-behavior: contain;
             background: #f4f5f7;
+            -webkit-overflow-scrolling: touch;
         }
 
         .royal-message {
-            padding: 11px 13px;
-            margin-bottom: 12px;
+            padding: 10px 12px;
+            margin-bottom: 10px;
             border-radius: 12px;
             max-width: 88%;
             font-size: 13px;
-            line-height: 1.6;
+            line-height: 1.55;
             white-space: pre-wrap;
             overflow-wrap: anywhere;
         }
@@ -96,20 +124,25 @@
         .royal-bot {
             background: white;
             color: #263449;
-            border: 1px solid #e5e5e5;
+            border: 1px solid #e5e7eb;
+            border-bottom-left-radius: 4px;
         }
 
         .royal-user {
             background: #101d32;
             color: white;
             margin-left: auto;
+            border-bottom-right-radius: 4px;
         }
 
         #royal-chat-options {
+            flex: 0 0 auto;
             display: flex;
             flex-wrap: wrap;
             gap: 7px;
-            padding: 10px;
+            max-height: 112px;
+            overflow-y: auto;
+            padding: 9px 10px;
             background: white;
             border-top: 1px solid #eee;
         }
@@ -119,65 +152,118 @@
             color: #101d32;
             border: 1px solid #d9b46a;
             border-radius: 20px;
-            padding: 9px 12px;
+            padding: 8px 11px;
             font-size: 12px;
+            line-height: 1.3;
             cursor: pointer;
         }
 
         .royal-option:hover {
-            background: #f5d76e;
+            background: #fff6d8;
         }
 
         #royal-chat-form {
+            flex: 0 0 auto;
             display: flex;
             padding: 10px;
             gap: 8px;
+            background: white;
             border-top: 1px solid #eee;
         }
 
         #royal-chat-input {
-            flex: 1;
+            flex: 1 1 auto;
+            width: 0;
             min-width: 0;
-            padding: 11px;
-            border: 1px solid #ddd;
+            padding: 11px 13px;
+            border: 1px solid #d7dbe1;
             border-radius: 25px;
             outline: none;
+            font-size: 16px;
+            color: #263449;
+        }
+
+        #royal-chat-input:focus {
+            border-color: #d9b46a;
+            box-shadow: 0 0 0 2px rgba(217,180,106,.15);
         }
 
         #royal-chat-send {
+            flex: 0 0 auto;
             background: #101d32;
             color: #f5d76e;
             border: none;
             border-radius: 25px;
-            padding: 0 16px;
+            padding: 0 15px;
+            font-weight: 700;
             cursor: pointer;
         }
 
-        @media(max-width: 480px) {
-            #royal-chat-window {
-                right: 10px;
-                bottom: 80px;
-                width: calc(100vw - 20px);
-                height: 75vh;
+        @media (max-width: 600px) {
+            #royal-chat-button {
+                right: 14px;
+                bottom: 14px;
+                padding: 12px 16px;
+                font-size: 13px;
             }
 
-            #royal-chat-button {
+            #royal-chat-window {
                 right: 12px;
-                bottom: 15px;
+                bottom: 76px;
+                width: min(360px, calc(100vw - 24px));
+                height: min(520px, calc(100vh - 96px));
+                max-height: calc(100vh - 96px);
+                border-radius: 14px;
+            }
+
+            @supports (height: 100dvh) {
+                #royal-chat-window {
+                    height: min(520px, calc(100dvh - 96px));
+                    max-height: calc(100dvh - 96px);
+                }
+            }
+
+            #royal-chat-header {
+                padding: 12px 14px;
+            }
+
+            #royal-chat-options {
+                max-height: 104px;
+            }
+        }
+
+        @media (max-width: 360px) {
+            #royal-chat-window {
+                right: 8px;
+                width: calc(100vw - 16px);
+            }
+
+            #royal-chat-messages {
+                padding: 11px;
+            }
+
+            .royal-message {
+                max-width: 94%;
+                font-size: 12px;
             }
         }
     `;
 
     document.head.appendChild(style);
 
-    // CREATE CHATBOT INTERFACE
+    // CREATE CHAT BUTTON
     const chatButton = document.createElement("button");
     chatButton.id = "royal-chat-button";
     chatButton.type = "button";
     chatButton.textContent = "💬 Chat with us";
+    chatButton.setAttribute("aria-controls", "royal-chat-window");
+    chatButton.setAttribute("aria-expanded", "false");
 
+    // CREATE CHAT WINDOW
     const chatWindow = document.createElement("div");
     chatWindow.id = "royal-chat-window";
+    chatWindow.setAttribute("role", "dialog");
+    chatWindow.setAttribute("aria-label", "Royaltex customer support chat");
 
     chatWindow.innerHTML = `
         <div id="royal-chat-header">
@@ -186,7 +272,7 @@
                 <small>Customer Service Assistant</small>
             </div>
             <button id="royal-chat-close" type="button"
-                aria-label="Close chat">×</button>
+                aria-label="Close chat" title="Close chat">×</button>
         </div>
 
         <div id="royal-chat-messages" aria-live="polite"></div>
@@ -218,13 +304,11 @@
     let currentStep = 0;
     let customerDetails = [];
 
-    // ADD A CHAT MESSAGE
+    // ADD A MESSAGE
     function addMessage(message, sender) {
         const bubble = document.createElement("div");
-
         bubble.className = "royal-message royal-" + sender;
         bubble.textContent = message;
-
         messages.appendChild(bubble);
         messages.scrollTop = messages.scrollHeight;
     }
@@ -235,13 +319,10 @@
 
         items.forEach(function (item) {
             const button = document.createElement("button");
-
             button.type = "button";
             button.className = "royal-option";
             button.textContent = item.label;
-
             button.addEventListener("click", item.action);
-
             options.appendChild(button);
         });
     }
@@ -274,10 +355,10 @@
 
     // COMPANY SERVICES
     function showServices() {
-        addMessage("Tell me about your services.", "user");
+        addMessage("Please tell me about your services.", "user");
 
         addMessage(
-            "Royaltex Gold Nigeria Limited provides:\n\n" +
+            COMPANY.name + " provides:\n\n" +
             "• Freight forwarding\n" +
             "• Shipping services\n" +
             "• Import and export support\n" +
@@ -286,7 +367,7 @@
             "• Customs coordination\n" +
             "• Door-to-door delivery\n" +
             "• Distribution services\n\n" +
-            "Would you like to request a quotation?",
+            "Would you like a quotation or help from customer care?",
             "bot"
         );
 
@@ -328,8 +409,8 @@
 
         addMessage(
             type === "quote"
-                ? "I'll collect some details to help our team review your quotation request."
-                : "I'm sorry you're experiencing a problem. I'll collect some details for our customer care team.",
+                ? "I'll collect a few details so our team can review your quotation request. I won't guess prices; our team will follow up with you."
+                : "I'm sorry you're experiencing a problem. I'll collect a few details for our customer care team.",
             "bot"
         );
 
@@ -354,7 +435,7 @@
         });
 
         addMessage(
-            "Thank you! Your details have been collected. Please send them to our customer care team using the WhatsApp button below.",
+            "Thank you. Your details are ready. To send your request to Royaltex, tap the WhatsApp button below and press Send in WhatsApp.",
             "bot"
         );
 
@@ -383,24 +464,30 @@
         currentFlow = null;
     }
 
-    // HUMAN CUSTOMER SUPPORT
+    // HUMAN CUSTOMER CARE
     function contactSupport() {
+        currentFlow = null;
+
         addMessage("I want to speak to customer care.", "user");
 
         addMessage(
-            "You can contact Royaltex Gold Nigeria Limited directly through WhatsApp. Our customer support number is 07085355155.",
+            "Certainly. You can speak directly with the Royaltex customer care team on WhatsApp.\n\n" +
+            "WhatsApp: " + COMPANY.displayPhone + "\n\n" +
+            "Tap below to open WhatsApp. Your message will be prepared, and you can send it to the team.",
             "bot"
         );
 
         showOptions([
             {
-                label: "Open WhatsApp",
+                label: "Chat with customer care",
                 action: function () {
+                    const message =
+                        "Hello " + COMPANY.name +
+                        ". I would like to speak with customer care. Please assist me.";
+
                     window.open(
                         "https://wa.me/" + COMPANY.whatsapp +
-                        "?text=" + encodeURIComponent(
-                            "Hello Royaltex Gold. I need customer support."
-                        ),
+                        "?text=" + encodeURIComponent(message),
                         "_blank",
                         "noopener"
                     );
@@ -413,15 +500,72 @@
         ]);
     }
 
+    // ANSWER COMMON QUESTIONS
+    function answerQuestion(text) {
+
+        if (/\b(what is royaltex|who are you|about royaltex|your company|tell me about royaltex)\b/.test(text)) {
+            return "We are " + COMPANY.name +
+                ". We provide logistics and supply-chain services, including freight forwarding, shipping, import and export support, warehousing, customs coordination, cargo consolidation, door-to-door delivery and distribution.";
+        }
+
+        if (/\b(warehous|storage)\b/.test(text)) {
+            return "Royaltex offers warehousing as part of its logistics services. If you need storage for your goods, I can help you contact our team or request a quotation.";
+        }
+
+        if (/\b(customs|clearance|clearing|clear my goods)\b/.test(text)) {
+            return "Royaltex provides customs coordination and import/export support. For details about your particular shipment and any applicable charges, please request a quotation or contact customer care.";
+        }
+
+        if (/\b(freight|shipping|ship goods|cargo|consolidat)\b/.test(text)) {
+            return "Royaltex provides shipping, freight forwarding and cargo consolidation services. I can help you request a quotation. Please select 'Request a quotation' below.";
+        }
+
+        if (/\b(import|export)\b/.test(text)) {
+            return "Royaltex provides import and export support. If you share your shipment origin, destination and cargo details, our team can review your request.";
+        }
+
+        if (/\b(deliver|distribution|door.to.door|transport goods)\b/.test(text)) {
+            return "Royaltex offers door-to-door delivery and distribution services. You can request a quotation so the team can review your delivery requirements.";
+        }
+
+        if (/\b(price|pricing|cost|how much|rate|charges|quotation|quote)\b/.test(text)) {
+            return "The cost depends on the service and shipment details. I don't want to give you an inaccurate price. I can collect your details and send a quotation request to the Royaltex team.";
+        }
+
+        if (/\b(opening hours|working hours|business hours|office hours|address|office location|where are you located)\b/.test(text)) {
+            return "I don't have confirmed office hours or a full office address available in my information. Please contact Royaltex customer care on WhatsApp at " +
+                COMPANY.displayPhone + " for confirmation.";
+        }
+
+        return null;
+    }
+
     // HANDLE CUSTOMER MESSAGES
     function handleMessage(value) {
         const message = value.trim();
 
         if (!message) return;
 
+        const text = message.toLowerCase();
+
         addMessage(message, "user");
 
-        // If customer is completing a form
+        // Cancel an unfinished request
+        if (currentFlow && /\b(cancel|stop|main menu|menu)\b/.test(text)) {
+            currentFlow = null;
+            customerDetails = [];
+            currentStep = 0;
+
+            addMessage(
+                "No problem. I've stopped that request. What would you like help with?",
+                "bot"
+            );
+
+            showMainMenu();
+            return;
+        }
+
+        // Continue a quote or complaint form
         if (currentFlow) {
             customerDetails.push(message);
             currentStep++;
@@ -435,15 +579,39 @@
             return;
         }
 
-        const text = message.toLowerCase();
+        // Customer care
+        if (/\b(customer care|customer service|support|speak to (a )?(person|human|agent)|talk to (a )?(person|human|agent)|representative|real person|whatsapp)\b/.test(text)) {
+            contactSupport();
+            return;
+        }
 
-        if (
-            text.includes("quote") ||
-            text.includes("price") ||
-            text.includes("cost")
-        ) {
+        // Complaints
+        if (/\b(complaint|complain|problem|issue|damaged|missing goods|late delivery|delay|not delivered)\b/.test(text)) {
             addMessage(
-                "I can help you request a shipping quotation.",
+                "I'm sorry to hear that. I can collect the details of the issue for our customer care team.",
+                "bot"
+            );
+
+            showOptions([
+                {
+                    label: "Submit a complaint",
+                    action: function () {
+                        startFlow("complaint");
+                    }
+                },
+                {
+                    label: "Contact customer care",
+                    action: contactSupport
+                }
+            ]);
+
+            return;
+        }
+
+        // Quotations
+        if (/\b(quote|quotation|price|pricing|cost|how much|rate|charges)\b/.test(text)) {
+            addMessage(
+                "I can help you request a quotation. The Royaltex team will review your shipment details and follow up with you.",
                 "bot"
             );
 
@@ -453,78 +621,67 @@
                     action: function () {
                         startFlow("quote");
                     }
-                }
-            ]);
-
-        } else if (
-            text.includes("complaint") ||
-            text.includes("problem") ||
-            text.includes("issue")
-        ) {
-            addMessage(
-                "I'm sorry to hear that. Let me collect your complaint.",
-                "bot"
-            );
-
-            showOptions([
+                },
                 {
-                    label: "Submit complaint",
-                    action: function () {
-                        startFlow("complaint");
-                    }
+                    label: "Contact customer care",
+                    action: contactSupport
                 }
             ]);
 
-        } else if (
-            text.includes("service") ||
-            text.includes("shipping") ||
-            text.includes("freight") ||
-            text.includes("warehouse") ||
-            text.includes("import") ||
-            text.includes("export") ||
-            text.includes("delivery")
-        ) {
-            showServices();
-
-        } else if (
-            text.includes("support") ||
-            text.includes("agent") ||
-            text.includes("human") ||
-            text.includes("whatsapp")
-        ) {
-            contactSupport();
-
-        } else if (
-            text.includes("hello") ||
-            text.includes("hi") ||
-            text.includes("good morning") ||
-            text.includes("good afternoon")
-        ) {
-            addMessage(
-                "Hello! Welcome to Royaltex Gold Nigeria Limited. How can I assist you today?",
-                "bot"
-            );
-
-            showMainMenu();
-
-        } else {
-            addMessage(
-                "Thank you for contacting Royaltex Gold. I don't have enough information to answer that question yet. Please select an option below or contact our customer care team.",
-                "bot"
-            );
-
-            showMainMenu();
+            return;
         }
+
+        // Known company questions
+        const answer = answerQuestion(text);
+
+        if (answer) {
+            addMessage(answer, "bot");
+            showMainMenu();
+            return;
+        }
+
+        // Greetings
+        if (/^(hi|hello|hey|good morning|good afternoon|good evening)\b/.test(text)) {
+            addMessage(
+                "Hello! Welcome to " + COMPANY.name +
+                ". How can I help you today?",
+                "bot"
+            );
+
+            showMainMenu();
+            return;
+        }
+
+        // Thank you
+        if (/\b(thank you|thanks|thank u)\b/.test(text)) {
+            addMessage(
+                "You're welcome. Is there anything else I can help you with?",
+                "bot"
+            );
+
+            showMainMenu();
+            return;
+        }
+
+        // Fallback
+        addMessage(
+            "I want to make sure you get the correct information. I can help with Royaltex services, quotation requests, complaints or connecting you to customer care. You can also rephrase your question.",
+            "bot"
+        );
+
+        showMainMenu();
     }
 
     // OPEN CHAT
     chatButton.addEventListener("click", function () {
         chatWindow.style.display = "flex";
         chatButton.style.display = "none";
+        chatButton.setAttribute("aria-expanded", "true");
 
         if (!messages.children.length) {
             addMessage(
-                "Hello! 👋 Welcome to Royaltex Gold Nigeria Limited. I'm your customer service assistant. How can I help you today?",
+                "Hello! 👋 Welcome to " + COMPANY.name +
+                ". I'm your customer service assistant. I can answer basic questions, help request a quotation, record a complaint or connect you to customer care.",
                 "bot"
             );
 
@@ -535,9 +692,20 @@
     });
 
     // CLOSE CHAT
-    closeButton.addEventListener("click", function () {
+    function closeChat() {
         chatWindow.style.display = "none";
         chatButton.style.display = "block";
+        chatButton.setAttribute("aria-expanded", "false");
+        chatButton.focus();
+    }
+
+    closeButton.addEventListener("click", closeChat);
+
+    // ESCAPE KEY CLOSES CHAT
+    document.addEventListener("keydown", function (event) {
+        if (event.key === "Escape" && chatWindow.style.display === "flex") {
+            closeChat();
+        }
     });
 
     // SEND MESSAGE
@@ -553,3 +721,9 @@
     });
 
 })();
+
+
+     
+
+   
+      
