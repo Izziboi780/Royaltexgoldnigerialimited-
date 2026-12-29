@@ -503,10 +503,12 @@
     // ANSWER COMMON QUESTIONS
     function answerQuestion(text) {
 
-        if (/\b(what is royaltex|who are you|about royaltex|your company|tell me about royaltex)\b/.test(text)) {
-            return "We are " + COMPANY.name +
-                ". We provide logistics and supply-chain services, including freight forwarding, shipping, import and export support, warehousing, customs coordination, cargo consolidation, door-to-door delivery and distribution.";
-        }
+      if (
+    /\b(what is|who is|who are|tell me about|about)\b/.test(text) &&
+    /\b(royaltex|royal tex|royaltex gold|royal tex gold)\b/.test(text)
+) {
+    return "Royaltex Gold Nigeria Limited is a logistics and supply chain company based in Lagos, Nigeria. Established in 2022, the company provides shipping, freight forwarding, import and export support, cargo consolidation, warehousing, customs coordination, door-to-door delivery and distribution services. Our goal is to make the movement of goods easier, faster, more reliable and more efficient. How can we help you today?";
+}
 
         if (/\b(warehous|storage)\b/.test(text)) {
             return "Royaltex offers warehousing as part of its logistics services. If you need storage for your goods, I can help you contact our team or request a quotation.";
